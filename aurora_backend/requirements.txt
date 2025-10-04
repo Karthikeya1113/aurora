@@ -1,0 +1,37 @@
+Main FastAPI Framework
+fastapi
+uvicorn[standard]
+
+Database
+sqlalchemy
+psycopg2-binary
+alembic
+asyncpg
+greenlet
+
+GIS & Time-Series
+GeoAlchemy2
+timescaledb
+
+Security
+passlib[bcrypt]
+python-jose[cryptography]
+
+Configuration
+python-dotenv
+
+Background Worker
+celery
+redis
+
+Data Science & ML
+pandas
+scikit-learn
+lightgbm
+torch
+
+API Helpers
+python-multipart
+
+PDF Generation
+weasyprint

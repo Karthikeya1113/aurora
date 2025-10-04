@@ -1,0 +1,71 @@
+services:
+  db:
+    image: timescale/timescaledb-ha:pg14-latest
+    container_name: aurora-db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - aurora_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: aurora-redis
+
+  minio:
+    image: minio/minio:latest
+    container_name: aurora-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    command: server /data --console-address ":9001"
+    volumes:
+      - aurora_minio_data:/data
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: aurora-mqtt
+    ports:
+      - "1883:1883"
+      # Port 9001 is already used by MinIO, so use 9002 for MQTT websockets
+      - "9002:9001"
+
+  aurora-backend:
+    build: ./aurora_backend
+    container_name: aurora-backend-1
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - ./aurora_backend:/app
+    env_file:
+      - ./aurora_backend/.env
+
+  frontend:
+    build: ./frontend
+    container_name: aurora-frontend-1
+    ports:
+      - "8081:80"
+    depends_on:
+      - aurora-backend
+
+volumes:
+  aurora_postgres_data:
+  aurora_minio_data:
+

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURORA - Loading...</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-gray-900 flex items-center justify-center h-screen">
+
+    <div class="text-center">
+        <h1 class="text-4xl font-bold text-teal-400 mb-4">AURORA</h1>
+        <p class="text-gray-300">Initializing Digital Twin Platform...</p>
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        // This script will check for a login token.
+        // For now, it will just redirect to the login page after a short delay.
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                // In a real app, you would check localStorage for a JWT token here.
+                // If token exists and is valid, window.location.href = 'dashboard.html';
+                // Otherwise, redirect to login.
+                window.location.href = 'login.html';
+            }, 1500); // 1.5 second delay to simulate loading
+        });
+    </script>
+</body>
+</html>
+

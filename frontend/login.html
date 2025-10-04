@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURORA - Login</title>
+    <!-- We link to the stylesheet you just created -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Google Font for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-900 flex items-center justify-center h-screen">
+
+    <div class="w-full max-w-md">
+        <form id="login-form" class="bg-gray-800 shadow-lg rounded-lg p-8">
+            <div class="text-center mb-6">
+                <h1 class="text-4xl font-bold text-teal-400">AURORA</h1>
+                <p class="text-gray-300 mt-2">Sign in to your account</p>
+            </div>
+
+            <!-- Error Message Placeholder -->
+            <div id="error-message" class="bg-red-900 border border-red-400 text-red-400 px-4 py-3 rounded-lg relative mb-4 hidden" role="alert">
+                <strong class="font-bold">Error:</strong>
+                <span class="block sm:inline">Invalid credentials. Please try again.</span>
+            </div>
+            
+            <div class="mb-4">
+                <label for="email" class="block text-gray-300 text-sm font-bold mb-2">Email Address</label>
+                <input type="email" id="email" name="email" class="w-full p-3 bg-gray-900 border border-gray-700 rounded-lg text-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="planner@aurora.city" required>
+            </div>
+            
+            <div class="mb-6">
+                <label for="password" class="block text-gray-300 text-sm font-bold mb-2">Password</label>
+                <input type="password" id="password" name="password" class="w-full p-3 bg-gray-900 border border-gray-700 rounded-lg text-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="************" required>
+            </div>
+
+            <div>
+                <button type="submit" class="w-full bg-teal-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-teal-600 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    Sign In
+                </button>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="text-gray-300 text-sm">
+                    Don't have an account? <a href="signup.html" class="font-bold text-teal-400 hover:underline">Sign Up</a>
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <!-- We will create the auth.js file in a later step -->
+    <!-- <script src="js/auth.js"></script> -->
+</body>
+</html>
+
